@@ -1,0 +1,5 @@
+Model,Accuracy,Precision,Recall,F1-Score,ROC-AUC
+SVM,0.9875,1.0,0.98,0.98989898989899,1.0
+Random Forest,1.0,1.0,1.0,1.0,1.0
+XGBoost,1.0,1.0,1.0,1.0,1.0
+DNN,0.9875,1.0,0.98,0.98989898989899,1.0

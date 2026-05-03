@@ -1,0 +1,112 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #1f4e79;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+input, select, button {
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    background: #1f77b4;
+    color: white;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #125a8f;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.success {
+    background: #eaf7ea;
+    border: 1px solid #b6dfb6;
+}
+
+.error {
+    background: #fdeaea;
+    border: 1px solid #f0b5b5;
+    color: #a10000;
+}
+
+.images {
+    margin-top: 35px;
+}
+
+.images h2 {
+    text-align: center;
+    color: #1f4e79;
+    margin-bottom: 20px;
+}
+
+.img-box {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.img-box img {
+    width: 100%;
+    max-width: 850px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    padding: 8px;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

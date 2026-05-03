@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CKD Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Chronic Kidney Disease Prediction</h1>
+        <p class="subtitle">Enter patient details to predict CKD risk</p>
+
+        <form action="/predict" method="post">
+            <div class="grid">
+                <input type="number" step="any" name="age" placeholder="Age" required>
+                <input type="number" step="any" name="bp" placeholder="Blood Pressure" required>
+                <input type="number" step="any" name="sg" placeholder="Specific Gravity" required>
+                <input type="number" step="any" name="al" placeholder="Albumin" required>
+                <input type="number" step="any" name="su" placeholder="Sugar" required>
+
+                <select name="rbc" required>
+                    <option value="">RBC</option>
+                    <option value="normal">Normal</option>
+                    <option value="abnormal">Abnormal</option>
+                </select>
+
+                <select name="pc" required>
+                    <option value="">Pus Cell</option>
+                    <option value="normal">Normal</option>
+                    <option value="abnormal">Abnormal</option>
+                </select>
+
+                <select name="pcc" required>
+                    <option value="">Pus Cell Clumps</option>
+                    <option value="present">Present</option>
+                    <option value="notpresent">Not Present</option>
+                </select>
+
+                <select name="ba" required>
+                    <option value="">Bacteria</option>
+                    <option value="present">Present</option>
+                    <option value="notpresent">Not Present</option>
+                </select>
+
+                <input type="number" step="any" name="bgr" placeholder="Blood Glucose Random" required>
+                <input type="number" step="any" name="bu" placeholder="Blood Urea" required>
+                <input type="number" step="any" name="sc" placeholder="Serum Creatinine" required>
+                <input type="number" step="any" name="sod" placeholder="Sodium" required>
+                <input type="number" step="any" name="pot" placeholder="Potassium" required>
+                <input type="number" step="any" name="hemo" placeholder="Hemoglobin" required>
+                <input type="number" step="any" name="pcv" placeholder="Packed Cell Volume" required>
+                <input type="number" step="any" name="wc" placeholder="White Blood Cell Count" required>
+                <input type="number" step="any" name="rc" placeholder="Red Blood Cell Count" required>
+
+                <select name="htn" required>
+                    <option value="">Hypertension</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <select name="dm" required>
+                    <option value="">Diabetes Mellitus</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <select name="cad" required>
+                    <option value="">Coronary Artery Disease</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <select name="appet" required>
+                    <option value="">Appetite</option>
+                    <option value="good">Good</option>
+                    <option value="poor">Poor</option>
+                </select>
+
+                <select name="pe" required>
+                    <option value="">Pedal Edema</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <select name="ane" required>
+                    <option value="">Anemia</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <select name="model_name" required>
+                    <option value="rf" {% if selected_model == 'rf' %}selected{% endif %}>Random Forest</option>
+                    <option value="svm" {% if selected_model == 'svm' %}selected{% endif %}>SVM</option>
+                    <option value="xgb" {% if selected_model == 'xgb' %}selected{% endif %}>XGBoost</option>
+                    <option value="dnn" {% if selected_model == 'dnn' %}selected{% endif %}>DNN</option>
+                </select>
+            </div>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result success">
+                <h2>Prediction: {{ prediction }}</h2>
+                <h3>Probability: {{ probability }}%</h3>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="result error">
+                <h2>{{ error }}</h2>
+            </div>
+        {% endif %}
+
+        <div class="images">
+            <h2>Generated Visualizations</h2>
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='model_comparison.png') }}" alt="Model Comparison">
+            </div>
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='roc_curve.png') }}" alt="ROC Curve">
+            </div>
+            <div class="img-box">
+                <img src="{{ url_for('static', filename='shap_summary.png') }}" alt="SHAP Summary">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
